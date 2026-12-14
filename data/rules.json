@@ -1,0 +1,18 @@
+{
+ "base_date": "2026-03-02",
+ "base_date_note": "固定基准日（周一），产物才可复现；接入真实站点时只换这个常量",
+ "booking_window_days": 30,
+ "workdays": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "holidays": [
+  "2026-03-09"
+ ],
+ "holidays_note": "虚构节假日，仅用于示例",
+ "phone_repeat_hours": 24,
+ "price_text": "参考价格请咨询"
+}

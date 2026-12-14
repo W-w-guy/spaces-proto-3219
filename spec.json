@@ -1,0 +1,13 @@
+{
+ "problem_id": 3219,
+ "title": "S1-PROTO-034 官网空间页原型",
+ "sums_skip_names": [
+  "ACCEPTANCE.md",
+  "docs/verify_win.log",
+  "docs/verify_ubuntu.log",
+  "docs/verify_mutate.log",
+  "docs/verify_inject.log",
+  "report/shots.json"
+ ],
+ "note_shots": "18 张截图打在独立的 dist/shots_3219.zip 里，作为 assets 单独交付，不进主包也不进 SUMS"
+}

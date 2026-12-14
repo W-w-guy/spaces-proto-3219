@@ -1,0 +1,23 @@
+# 注入测试运行记录（由 tools/inject.py 直接写出，纯 LF）
+# 每条 CAUGHT = 产物被改坏后验收正确地变红了，这是它应该有的样子；
+# 要看的是 MISSED（该红没红）与 INVALID（注入没生效）。
+#
+[CAUGHT] I01 删掉桌面原型 HTML
+[CAUGHT] I02 删掉移动原型 HTML
+[CAUGHT] I03 删掉交互说明 Markdown
+[CAUGHT] I04 删掉 README
+[CAUGHT] I05 删掉内容真源 spaces.json
+[CAUGHT] I06 删掉一张类型画板截图
+[CAUGHT] I07 删掉一张状态画板截图
+[CAUGHT] I08 把 HTML 里的价格文案改成带具体金额
+[CAUGHT] I09 把第 31 天改成可选（删掉它的 disabled）
+[CAUGHT] I10 把整层定制的详情区块类型名改错（该类型详情失联）
+[CAUGHT] I11 字节级把桌面 HTML 改成 CRLF（文本层注入验不动这条）
+[CAUGHT] I12 把 shots.json 里某张成功帧的 last_state 改错（元数据造假）
+[CAUGHT] I13 删掉第 6 条 FAQ 的整块（6 条变 5 条）
+[CAUGHT] I14 删掉「休息睡眠舱」这一项（12 项变 11 项）
+
+INJECT SUMMARY  抓到 14/14，未抓 0，失效 0
+CAUGHT 14 / MISSED 0 / INVALID 0 / TOTAL 14
+INJECT 抓到 14 / 漏检 0 / 失效 0 / 共 14
+交付树只读校验：通过（前后 sha256 相同 d56b1cf66a65755a）

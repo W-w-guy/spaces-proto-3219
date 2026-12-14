@@ -1,0 +1,180 @@
+{
+ "pages": [
+  "docs/spaces_desktop.html",
+  "docs/spaces_mobile.html"
+ ],
+ "types": [
+  {
+   "file": "docs/shots/type_open_desk_desktop.png",
+   "type": "open_desk",
+   "mode": "desktop",
+   "aria_hidden": "false",
+   "det_name": "开放工位",
+   "bytes": 116959
+  },
+  {
+   "file": "docs/shots/type_private_office_desktop.png",
+   "type": "private_office",
+   "mode": "desktop",
+   "aria_hidden": "false",
+   "det_name": "独立办公室",
+   "bytes": 119803
+  },
+  {
+   "file": "docs/shots/type_whole_floor_desktop.png",
+   "type": "whole_floor",
+   "mode": "desktop",
+   "aria_hidden": "false",
+   "det_name": "整层定制",
+   "bytes": 120174
+  },
+  {
+   "file": "docs/shots/type_event_space_desktop.png",
+   "type": "event_space",
+   "mode": "desktop",
+   "aria_hidden": "false",
+   "det_name": "会议与活动场地",
+   "bytes": 119943
+  },
+  {
+   "file": "docs/shots/type_open_desk_mobile.png",
+   "type": "open_desk",
+   "mode": "mobile",
+   "aria_hidden": "false",
+   "det_name": "开放工位",
+   "bytes": 66425
+  },
+  {
+   "file": "docs/shots/type_private_office_mobile.png",
+   "type": "private_office",
+   "mode": "mobile",
+   "aria_hidden": "false",
+   "det_name": "独立办公室",
+   "bytes": 68318
+  },
+  {
+   "file": "docs/shots/type_whole_floor_mobile.png",
+   "type": "whole_floor",
+   "mode": "mobile",
+   "aria_hidden": "false",
+   "det_name": "整层定制",
+   "bytes": 67808
+  },
+  {
+   "file": "docs/shots/type_event_space_mobile.png",
+   "type": "event_space",
+   "mode": "mobile",
+   "aria_hidden": "false",
+   "det_name": "会议与活动场地",
+   "bytes": 68099
+  }
+ ],
+ "states": [
+  {
+   "file": "docs/shots/state_validation_error_desktop.png",
+   "state": "validation_error",
+   "mode": "desktop",
+   "last_state": "validation_error",
+   "errs_visible": true,
+   "state_shown": [
+    "validation_error"
+   ],
+   "bytes": 41642
+  },
+  {
+   "file": "docs/shots/state_duplicate_desktop.png",
+   "state": "duplicate",
+   "mode": "desktop",
+   "last_state": "duplicate",
+   "errs_visible": false,
+   "state_shown": [
+    "duplicate"
+   ],
+   "bytes": 40098
+  },
+  {
+   "file": "docs/shots/state_success_desktop.png",
+   "state": "success",
+   "mode": "desktop",
+   "last_state": "success",
+   "errs_visible": false,
+   "state_shown": [
+    "success"
+   ],
+   "bytes": 42532
+  },
+  {
+   "file": "docs/shots/state_failure_desktop.png",
+   "state": "failure",
+   "mode": "desktop",
+   "last_state": "failure",
+   "errs_visible": false,
+   "state_shown": [
+    "failure"
+   ],
+   "bytes": 39563
+  },
+  {
+   "file": "docs/shots/state_gallery_fail_desktop.png",
+   "state": "gallery_fail",
+   "mode": "desktop",
+   "last_state": null,
+   "errs_visible": false,
+   "state_shown": [],
+   "bytes": 129395
+  },
+  {
+   "file": "docs/shots/state_validation_error_mobile.png",
+   "state": "validation_error",
+   "mode": "mobile",
+   "last_state": "validation_error",
+   "errs_visible": true,
+   "state_shown": [
+    "validation_error"
+   ],
+   "bytes": 32654
+  },
+  {
+   "file": "docs/shots/state_duplicate_mobile.png",
+   "state": "duplicate",
+   "mode": "mobile",
+   "last_state": "duplicate",
+   "errs_visible": false,
+   "state_shown": [
+    "duplicate"
+   ],
+   "bytes": 31718
+  },
+  {
+   "file": "docs/shots/state_success_mobile.png",
+   "state": "success",
+   "mode": "mobile",
+   "last_state": "success",
+   "errs_visible": false,
+   "state_shown": [
+    "success"
+   ],
+   "bytes": 32025
+  },
+  {
+   "file": "docs/shots/state_failure_mobile.png",
+   "state": "failure",
+   "mode": "mobile",
+   "last_state": "failure",
+   "errs_visible": false,
+   "state_shown": [
+    "failure"
+   ],
+   "bytes": 31236
+  },
+  {
+   "file": "docs/shots/state_gallery_fail_mobile.png",
+   "state": "gallery_fail",
+   "mode": "mobile",
+   "last_state": null,
+   "errs_visible": false,
+   "state_shown": [],
+   "bytes": 69461
+  }
+ ]
+}
