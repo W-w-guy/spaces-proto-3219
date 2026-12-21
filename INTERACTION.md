@@ -84,7 +84,7 @@
 
 桌面端与移动端各有这 4 个状态的画板，共 8 张。
 
-## 六、画板清单（共 18 张截图）
+## 六、画板清单（共 20 张截图）
 
 ### 类型画板（8 张）
 
@@ -107,10 +107,22 @@
 | `state_gallery_fail_desktop.png` | 图集加载失败占位 |
 | 同上 5 张 `_mobile.png` | 移动端 |
 
+### 日期选项展开态（2 张，退回意见要求）
+
+原生 `<select>` 的下拉弹层由操作系统绘制、无头浏览器截不到，所以预约表单的「期望日期」
+旁给了一个「展开日期选项」按钮（`data-date-toggle`，`aria-expanded` 同步），点开是
+`data-date-list` 面板：**与服务端下拉同一份 60 个日期**，逐条标出「不可选：非工作日 /
+不可选：节假日 / 不可选：超出 30 天」，可直接对照看到哪些日期不可选及原因。
+
+| 文件 | 内容 |
+|---|---|
+| `docs/shots/date_list_desktop.png` | 桌面 · 日期选项面板展开：60 天中 21 可选 / 39 不可选（非工作日 8、节假日 1、超出 30 天 30） |
+| `docs/shots/date_list_mobile.png` | 移动端 · 同上 |
+
 ## 七、复跑方式
 
 ```bash
-python tools/gen.py       # 生成两个主页面 + 用真实 Chromium 重出 18 张截图
+python tools/gen.py       # 生成两个主页面 + 用真实 Chromium 重出 20 张截图
 python tools/verify.py    # 验收断言
 python -m pytest -v       # 单元测试
 python tools/mutate.py    # 变异测试

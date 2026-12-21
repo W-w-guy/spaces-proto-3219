@@ -79,7 +79,7 @@
    "state_shown": [
     "validation_error"
    ],
-   "bytes": 41642
+   "bytes": 40566
   },
   {
    "file": "docs/shots/state_duplicate_desktop.png",
@@ -90,7 +90,7 @@
    "state_shown": [
     "duplicate"
    ],
-   "bytes": 40098
+   "bytes": 39114
   },
   {
    "file": "docs/shots/state_success_desktop.png",
@@ -101,7 +101,7 @@
    "state_shown": [
     "success"
    ],
-   "bytes": 42532
+   "bytes": 41540
   },
   {
    "file": "docs/shots/state_failure_desktop.png",
@@ -112,7 +112,7 @@
    "state_shown": [
     "failure"
    ],
-   "bytes": 39563
+   "bytes": 38577
   },
   {
    "file": "docs/shots/state_gallery_fail_desktop.png",
@@ -132,7 +132,7 @@
    "state_shown": [
     "validation_error"
    ],
-   "bytes": 32654
+   "bytes": 32435
   },
   {
    "file": "docs/shots/state_duplicate_mobile.png",
@@ -143,7 +143,7 @@
    "state_shown": [
     "duplicate"
    ],
-   "bytes": 31718
+   "bytes": 31511
   },
   {
    "file": "docs/shots/state_success_mobile.png",
@@ -154,7 +154,7 @@
    "state_shown": [
     "success"
    ],
-   "bytes": 32025
+   "bytes": 31876
   },
   {
    "file": "docs/shots/state_failure_mobile.png",
@@ -165,7 +165,7 @@
    "state_shown": [
     "failure"
    ],
-   "bytes": 31236
+   "bytes": 31115
   },
   {
    "file": "docs/shots/state_gallery_fail_mobile.png",
@@ -175,6 +175,58 @@
    "errs_visible": false,
    "state_shown": [],
    "bytes": 69461
+  }
+ ],
+ "date_list": [
+  {
+   "visible": true,
+   "aria_expanded": "true",
+   "n_items": 60,
+   "n_opt": 21,
+   "n_dis": 39,
+   "reasons": {
+    "非工作日": 8,
+    "节假日": 1,
+    "超出 30 天": 30
+   },
+   "has_nonwork": true,
+   "has_holiday": true,
+   "has_over": true,
+   "head": "期望日期选项（共 60 天：21 天可选 / 39 天不可选，不可选日期逐条标注原因）",
+   "box": {
+    "x": 93,
+    "y": 310,
+    "w": 638,
+    "h": 381
+   },
+   "file": "docs/shots/date_list_desktop.png",
+   "mode": "desktop",
+   "bytes": 76530
+  },
+  {
+   "visible": true,
+   "aria_expanded": "true",
+   "n_items": 60,
+   "n_opt": 21,
+   "n_dis": 39,
+   "reasons": {
+    "非工作日": 8,
+    "节假日": 1,
+    "超出 30 天": 30
+   },
+   "has_nonwork": true,
+   "has_holiday": true,
+   "has_over": true,
+   "head": "期望日期选项（共 60 天：21 天可选 / 39 天不可选，不可选日期逐条标注原因）",
+   "box": {
+    "x": 31,
+    "y": 190,
+    "w": 328,
+    "h": 520
+   },
+   "file": "docs/shots/date_list_mobile.png",
+   "mode": "mobile",
+   "bytes": 46525
   }
  ]
 }

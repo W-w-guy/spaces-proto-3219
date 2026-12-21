@@ -53,7 +53,13 @@ AC_HOW = {
             "反向对照：只断言「有 disabled 选项」抓不到「全都 disabled」——"
             "所以必须同时断言 21 个可选；反过来只断言「21 个可选」也抓不到漏禁周末，"
             "所以逐日比而不是只比总数。"
-            "反证：把窗口从 30 改成 31（变异 M05），第 31 天会变可选，边界断言必须变红。"),
+            "反证：把窗口从 30 改成 31（变异 M05），第 31 天会变可选，边界断言必须变红。"
+            "截图（退回意见要求的证据形式）：docs/shots/date_list_desktop.png 与 "
+            "docs/shots/date_list_mobile.png 是点「展开日期选项」后面板展开的截图"
+            "（原生 select 的下拉层由系统绘制截不到，面板与服务端下拉同一份 60 个日期），"
+            "report/shots.json 的 date_list 段逐项记录了 visible=true、aria_expanded=true、"
+            "60 条中 39 条禁用、原因计数 非工作日8/节假日1/超出30天30；"
+            "面板里 60 条逐日与规则核对（不符 0）。"),
     "AC4": ("重复提交提示、校验错误、提交成功、提交失败 4 种状态各有一帧画板——"
             "路径一：断言四种状态的 DOM 块都在 HTML 里，并在 report/shots.json 里核对"
             "4 状态 × 桌面/移动 共 8 张截图齐备；"
@@ -113,8 +119,8 @@ def main():
     parts.append("")
     parts.append("## 附录：画板截图与元数据")
     parts.append("")
-    parts.append("18 张截图全部由真实 Chromium 操作产生（点标签 / 真填表 / 真提交），")
-    parts.append("每张的 `aria-hidden`、`data-last-state`、错误区可见性都记在 `report/shots.json`。")
+    parts.append("20 张截图全部由真实 Chromium 操作产生（点标签 / 真填表 / 真提交 / 点「展开日期选项」），")
+    parts.append("每张的 `aria-hidden`、`data-last-state`、错误区可见性、日期面板的可见性与禁用原因计数都记在 `report/shots.json`。")
     parts.append("复跑：`python tools/gen.py`（会重出全部截图）。")
     parts.append("")
     with open(os.path.join(ROOT, "ACCEPTANCE.md"), "w", encoding="utf-8",

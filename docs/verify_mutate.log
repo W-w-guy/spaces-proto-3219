@@ -13,7 +13,8 @@
 [CAUGHT] M09 校验错误时不展开错误区（只切状态）
 [CAUGHT] M10 FAQ 把第 6 条的 data-faq 改成重复编号（6 条变 5 条有效）
 [CAUGHT] M11 时间戳/地图占位改成含真实地址特征
+[CAUGHT] M12 日期选项面板把禁用日期也标成可选（data-sel 恒为 1）
 
-CAUGHT 11 / MISSED 0 / INVALID 0 / TOTAL 11
-MUTATION 抓到 11 / 漏检 0 / 失效 0 / 共 11
-交付树只读校验：通过（前后 sha256 相同 d56b1cf66a65755a）
+CAUGHT 12 / MISSED 0 / INVALID 0 / TOTAL 12
+MUTATION 抓到 12 / 漏检 0 / 失效 0 / 共 12
+交付树只读校验：通过（前后 sha256 相同 8948946451273326）

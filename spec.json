@@ -9,5 +9,5 @@
   "docs/verify_inject.log",
   "report/shots.json"
  ],
- "note_shots": "18 张截图打在独立的 dist/shots_3219.zip 里，作为 assets 单独交付，不进主包也不进 SUMS"
+ "note_shots": "20 张截图打在独立的 dist/shots_3219.zip 里，作为 assets 单独交付，不进主包也不进 SUMS；date_list_desktop/mobile.png 是退回意见要求的日期选项展开态截图"
 }

@@ -134,6 +134,7 @@ def booking_form_html(rules, mobile=False):
     from datetime import date, timedelta
     base = date.fromisoformat(rules["base_date"])
     opts = []
+    dl = []
     span = rules["booking_window_days"]
     for i in range(1, span + 31):
         d = base + timedelta(days=i)
@@ -153,6 +154,11 @@ def booking_form_html(rules, mobile=False):
                                   ("　— 不可选：" + why) if why else "")
         opts.append('<option value="%s"%s data-sel="%s">%s</option>'
                     % (d.isoformat(), attr, "1" if ok else "0", esc(label)))
+        dl.append('<li data-date="%s" data-sel="%s" data-reason="%s"%s>%s</li>'
+                  % (d.isoformat(), "1" if ok else "0", esc(why),
+                     "" if ok else ' class="dl-no"', esc(label)))
+    n_ok = sum(1 for x in dl if 'data-sel="1"' in x)
+    n_no = len(dl) - n_ok
     slots = ["09:00–11:00", "11:00–13:00", "13:30–15:30", "15:30–17:30"]
     slot_opts = "".join("<option value=\"%s\">%s</option>" % (esc(s), esc(s)) for s in slots)
     return """
@@ -176,6 +182,12 @@ def booking_form_html(rules, mobile=False):
       <option value="" data-sel="0">请选择日期</option>
       %s
     </select>
+    <button type="button" class="ghost dl-toggle" data-date-toggle aria-expanded="false"
+            aria-controls="bk-date-list">展开日期选项</button>
+    <div class="date-list" id="bk-date-list" data-date-list hidden>
+      <div class="dl-head" data-dl-head>期望日期选项（共 %d 天：%d 天可选 / %d 天不可选，不可选日期逐条标注原因）</div>
+      <ul class="dl-grid">%s</ul>
+    </div>
     <p class="hint" data-date-hint>仅可选今天之后 30 天内的工作日</p></div>
   <div class="row"><label for="bk-slot">期望时段</label>
     <select id="bk-slot" name="slot" data-field="slot">
@@ -189,7 +201,7 @@ def booking_form_html(rules, mobile=False):
     <button type="submit" class="primary" data-submit>提交预约</button>
     <button type="button" class="ghost" data-fail-toggle>模拟提交失败</button>
   </div>
-</form>""" % ("".join(opts), slot_opts, state_html(BOOKING_STATES))
+</form>""" % ("".join(opts), n_ok + n_no, n_ok, n_no, "".join(dl), slot_opts, state_html(BOOKING_STATES))
 
 
 CSS = """
@@ -286,7 +298,18 @@ button.ghost{background:#fff;color:#5B5E61;border:1px solid #D0D2D6;border-radiu
  padding:11px 18px;font-size:13px;cursor:pointer;font-family:inherit}
 .frame-note{margin:0 0 16px;padding:10px 13px;background:#E9F1FF;border-radius:8px;
  font-size:12.5px;color:#0253C3}
+.date-list{margin:10px 0 6px;border:1px solid #D0D2D6;border-radius:10px;background:#fff;
+ padding:10px 12px;max-height:520px;overflow:auto}
+.dl-head{font-size:12.5px;color:#4A4C4F;margin-bottom:8px}
+.dl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:3px 8px}
+.dl-grid li{font-size:11.5px;line-height:1.5;padding:1px 3px;border-radius:4px;color:#1A1C1E;
+ white-space:nowrap}
+.dl-grid li.dl-no{color:#8A8D91;background:#F4F5F7}
+.dl-toggle{margin:0 0 4px}
 @media (max-width:820px){
+ .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dl-grid li{white-space:normal}
  .wrap{padding:16px 14px 48px}
  h1{font-size:21px}
  .detail[aria-hidden="false"]{display:block}
@@ -334,6 +357,17 @@ JS = """
         cur = (cur + (dir === 'next' ? 1 : shots.length - 1)) % shots.length;
         paint();
       });
+    });
+  });
+  // 日期选项面板（展开后能看到每个被禁用日期及原因，供截图与人工核对）
+  root.querySelectorAll('[data-date-toggle]').forEach(function(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!panel) return;
+    btn.addEventListener('click', function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起日期选项' : '展开日期选项';
     });
   });
   // 表单

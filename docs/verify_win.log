@@ -1,37 +1,3 @@
-# Windows 侧完整运行记录
-#
-# 环境：Windows-10-10.0.22631-SP0 / Python 3.11.7
-# 生成时间：2026-12-14 16:38:03
-#
-# 跑法：在仓库根目录按下面顺序执行即可复现。
-# 说明：本文件与 verify_ubuntu.log 是最后加入 docs/ 的，所以日志里
-#       「受检文件 N」比最终包内实际可扫描文件数少 2，属预期。
-# 本文件不记录交付 zip 自身的字节数与 sha256（写在交付说明里，包内自指会自相矛盾）。
-#
-$ python tools/gen.py
-pages=2 type_shots=8 state_shots=10
-  TYPE open_desk          desktop  aria_hidden=false bytes=116959 det=开放工位
-  TYPE private_office     desktop  aria_hidden=false bytes=119803 det=独立办公室
-  TYPE whole_floor        desktop  aria_hidden=false bytes=120174 det=整层定制
-  TYPE event_space        desktop  aria_hidden=false bytes=119943 det=会议与活动场地
-  TYPE open_desk          mobile   aria_hidden=false bytes=66425 det=开放工位
-  TYPE private_office     mobile   aria_hidden=false bytes=68318 det=独立办公室
-  TYPE whole_floor        mobile   aria_hidden=false bytes=67808 det=整层定制
-  TYPE event_space        mobile   aria_hidden=false bytes=68099 det=会议与活动场地
-  STATE validation_error desktop  last=validation_error errs=True shown=['validation_error'] bytes=41642
-  STATE duplicate        desktop  last=duplicate errs=False shown=['duplicate'] bytes=40098
-  STATE success          desktop  last=success errs=False shown=['success'] bytes=42532
-  STATE failure          desktop  last=failure errs=False shown=['failure'] bytes=39563
-  STATE gallery_fail     desktop  last=None errs=False shown=[] bytes=129395
-  STATE validation_error mobile   last=validation_error errs=True shown=['validation_error'] bytes=32654
-  STATE duplicate        mobile   last=duplicate errs=False shown=['duplicate'] bytes=31718
-  STATE success          mobile   last=success errs=False shown=['success'] bytes=32025
-  STATE failure          mobile   last=failure errs=False shown=['failure'] bytes=31236
-  STATE gallery_fail     mobile   last=None errs=False shown=[] bytes=69461
-
---- gen: rc=0 用时=15.2s
-
-$ python tools/verify.py
 [PASS] [AC1] 4 种空间类型与工单点名逐一对应 | 类型=open_desk(开放工位),private_office(独立办公室),whole_floor(整层定制),event_space(会议与活动场地)
 [PASS] [AC1] 4 种类型的详情区全部服务端渲染进 HTML（不依赖 JS 拼装） | 逐个在DOM={'open_desk': True, 'private_office': True, 'whole_floor': True, 'event_space': True}
 [PASS] [AC1] 4 种类型的适合人数/面积区间两两不同 | 逐类=开放工位=1–2 人 / 工位面积 1.2–1.6 m² | 独立办公室=4–12 人 / 使用面积 18–45 m² | 整层定制=30–120 人 / 使用面积 380–1200 m² | 会议与活动场地=20–150 人 / 场地面积 120–420 m²
@@ -47,7 +13,14 @@ $ python tools/verify.py
 [PASS] [AC3] 窗口边界：第 30 天与第 31 天状态不同（30 内可判、31 必禁） | 逐日=[('2026-04-01', '可选'), ('2026-04-02', '禁用')]（False=可选 True=禁用）
 [PASS] [AC3] 虚构节假日表非空（至少要有一天才能验证该规则） | 节假日天=1 ['2026-03-09']
 [PASS] [AC3] 虚构节假日当天被禁用（不是只按周末判断） | 2026-03-09 状态=禁用
-[PASS] [AC3] 18 张截图逐个存在，且三类不可选原因文案在页面里逐个出现 | 截图存在=18/18 原因文案逐个计数=非工作日8 节假日1 超窗30
+[PASS] [AC3] 20 张截图逐个存在，且三类不可选原因文案在页面里逐个出现 | 截图存在=20/20 原因文案逐个计数=非工作日16 节假日2 超窗60
+[PASS] [AC3] 展开面板里的 60 个日期逐个与规则一致（可选性与原因文案逐日核对） | 面板条目=60 不符=0 可选=21 禁用=39
+[PASS] [AC3] 展开态截图（desktop）：面板可见且按钮 aria-expanded=true | 可见=True aria-expanded=true 面板盒={'x': 93, 'y': 310, 'w': 638, 'h': 381} 文件=docs/shots/date_list_desktop.png 字节=76530
+[PASS] [AC3] 展开态截图（desktop）：面板内 39 个禁用日期逐类计数一致（非工作日8/节假日1/超窗30） | 条目=60 可选=21 禁用=39 原因计数={'非工作日': 8, '节假日': 1, '超出 30 天': 30}
+[PASS] [AC3] 展开态截图（desktop）：三类禁用原因文案都在可见面板的文本里 | 非工作日=True 节假日=True 超出30天=True
+[PASS] [AC3] 展开态截图（mobile）：面板可见且按钮 aria-expanded=true | 可见=True aria-expanded=true 面板盒={'x': 31, 'y': 190, 'w': 328, 'h': 520} 文件=docs/shots/date_list_mobile.png 字节=46525
+[PASS] [AC3] 展开态截图（mobile）：面板内 39 个禁用日期逐类计数一致（非工作日8/节假日1/超窗30） | 条目=60 可选=21 禁用=39 原因计数={'非工作日': 8, '节假日': 1, '超出 30 天': 30}
+[PASS] [AC3] 展开态截图（mobile）：三类禁用原因文案都在可见面板的文本里 | 非工作日=True 节假日=True 超出30天=True
 [PASS] [AC4] 4 种状态（校验错误 / 重复提交 / 提交成功 / 提交失败）的 DOM 块都在 | 逐个在DOM={'validation_error': True, 'duplicate': True, 'success': True, 'failure': True}
 [PASS] [AC4] 4 状态 × 桌面/移动 共 8 张画板截图齐备 | 已有=10 张 缺=无
 [PASS] [AC4] 每张状态画板都由真实交互触发（data-last-state 与显示态逐个对得上） | 受检=8 张 不符=0 []
@@ -65,53 +38,12 @@ $ python tools/verify.py
 [PASS] [范围] 常见问题折叠列表 6 条 | 条数=6
 [PASS] [范围] 楼层分布示意含虚构楼层与功能分区 | 楼层=8F,7F,6F,5F,B1
 [PASS] [范围] 交通与位置区为地图占位图，不含真实位置信息 | 占位块存在=True
-[PASS] [范围] 桌面与移动各一套页面 | 桌面=28765 字节 移动=28764 字节
-[PASS] [范围] 交互说明 Markdown 存在 | 字节=6604
-[PASS] [范围] 工单点名的交付物逐项存在且达到最小体积 | 逐项=spaces_desktop.html=33371 spaces_mobile.html=33370 INTERACTION.md=6604 README.md=4273 ACCEPTANCE.md=11297 DATA_PROVENANCE.md=3684 缺项=0 []
-[PASS] [范围] 18 张截图逐张存在且 > 5KB（防空壳） | 截图数=18 过小/缺失=0 []
+[PASS] [范围] 桌面与移动各一套页面 | 桌面=35907 字节 移动=35906 字节
+[PASS] [范围] 交互说明 Markdown 存在 | 字节=7377
+[PASS] [范围] 工单点名的交付物逐项存在且达到最小体积 | 逐项=spaces_desktop.html=42123 spaces_mobile.html=42122 INTERACTION.md=7377 README.md=5363 ACCEPTANCE.md=13234 DATA_PROVENANCE.md=3684 缺项=0 []
+[PASS] [范围] 20 张截图逐张存在且 > 5KB（防空壳） | 截图数=20 过小/缺失=0 []
 [PASS] [范围] 文本交付件全部为纯 LF（无 CR 字节） | 受检文件=28 含CR=0 []
 [PASS] [范围] 交付物中不出现客户名称（逐文件扫描，0 命中） | 命中=0 []
 [PASS] [范围] 单元测试全部通过且计数自洽 | PASSED=30 passed汇总=30 FAILED=0 退出码=0
 
-SUMMARY 39/39 PASS
-
---- verify: rc=0 用时=3.8s
-
-$ python -m pytest -v --no-header -p no:cacheprovider -o addopts=
-============================= test session starts =============================
-collecting ... collected 30 items
-
-tests/test_proto.py::test_date_window_and_workday_rules PASSED           [  3%]
-tests/test_proto.py::test_map_is_placeholder_only PASSED                 [  6%]
-tests/test_proto.py::test_faq_six PASSED                                 [ 10%]
-tests/test_proto.py::test_type_name_matches_work_order[event] PASSED     [ 13%]
-tests/test_proto.py::test_type_name_matches_work_order[private] PASSED   [ 16%]
-tests/test_proto.py::test_no_concrete_price[\uffe5\\s*\\d] PASSED        [ 20%]
-tests/test_proto.py::test_type_details_differ_in_three_fields PASSED     [ 23%]
-tests/test_proto.py::test_state_list_matches_work_order PASSED           [ 26%]
-tests/test_proto.py::test_each_type_has_five_gallery_shots PASSED        [ 30%]
-tests/test_proto.py::test_no_concrete_price[\\d+\\s*/\\s*\u5929] PASSED  [ 33%]
-tests/test_proto.py::test_facilities_twelve_unique PASSED                [ 36%]
-tests/test_proto.py::test_four_states_in_dom[failure] PASSED             [ 40%]
-tests/test_proto.py::test_floors_present PASSED                          [ 43%]
-tests/test_proto.py::test_price_text_present_four_times PASSED           [ 46%]
-tests/test_proto.py::test_no_concrete_price[\xa5\\s*\\d] PASSED          [ 50%]
-tests/test_proto.py::test_render_is_deterministic PASSED                 [ 53%]
-tests/test_proto.py::test_no_concrete_price[\\d+\\s*\u5143] PASSED       [ 56%]
-tests/test_proto.py::test_four_states_in_dom[success] PASSED             [ 60%]
-tests/test_proto.py::test_boundary_day30_vs_day31 PASSED                 [ 63%]
-tests/test_proto.py::test_base_date_is_monday PASSED                     [ 66%]
-tests/test_proto.py::test_no_concrete_price[\u62a5\u4ef7\\s*[:\uff1a]\\s*\\d] PASSED [ 70%]
-tests/test_proto.py::test_holiday_disabled PASSED                        [ 73%]
-tests/test_proto.py::test_four_states_in_dom[duplicate] PASSED           [ 76%]
-tests/test_proto.py::test_type_name_matches_work_order[floor] PASSED     [ 80%]
-tests/test_proto.py::test_four_types_all_server_rendered PASSED          [ 83%]
-tests/test_proto.py::test_four_states_in_dom[validation_error] PASSED    [ 86%]
-tests/test_proto.py::test_type_name_matches_work_order[open] PASSED      [ 90%]
-tests/test_proto.py::test_gallery_fail_notice_present PASSED             [ 93%]
-tests/test_proto.py::test_no_concrete_price[\\d+\\s*/\\s*\u6708] PASSED  [ 96%]
-tests/test_proto.py::test_no_concrete_price[\u4ef7\u683c\\s*[:\uff1a]\\s*\\d] PASSED [100%]
-
-============================= 30 passed in 0.40s ==============================
-
---- pytest: rc=0 用时=1.5s
+SUMMARY 46/46 PASS

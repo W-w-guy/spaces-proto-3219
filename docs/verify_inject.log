@@ -16,8 +16,11 @@
 [CAUGHT] I12 把 shots.json 里某张成功帧的 last_state 改错（元数据造假）
 [CAUGHT] I13 删掉第 6 条 FAQ 的整块（6 条变 5 条）
 [CAUGHT] I14 删掉「休息睡眠舱」这一项（12 项变 11 项）
+[CAUGHT] I15 把展开面板里节假日那一条的 data-reason 改成「非工作日」（原因文案错）
+[CAUGHT] I16 删掉日期选项展开态截图（退回意见点名的那张）
+[CAUGHT] I17 把 report/shots.json 里 date_list 的 visible 改成 false（元数据造假）
 
-INJECT SUMMARY  抓到 14/14，未抓 0，失效 0
-CAUGHT 14 / MISSED 0 / INVALID 0 / TOTAL 14
-INJECT 抓到 14 / 漏检 0 / 失效 0 / 共 14
-交付树只读校验：通过（前后 sha256 相同 d56b1cf66a65755a）
+INJECT SUMMARY  抓到 17/17，未抓 0，失效 0
+CAUGHT 17 / MISSED 0 / INVALID 0 / TOTAL 17
+INJECT 抓到 17 / 漏检 0 / 失效 0 / 共 17
+交付树只读校验：通过（前后 sha256 相同 8948946451273326）

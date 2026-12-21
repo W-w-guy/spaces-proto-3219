@@ -14,7 +14,7 @@ HTML 由 `pkg/render.py` 从这两个文件确定性渲染，**没有一个字�
 | 渲染脚本 | `pkg/render.py` + `tools/gen.py` |
 | 随机数 | **不使用随机数**，产物完全确定 |
 | 重跑命令 | `python tools/gen.py` |
-| 产出规模 | 2 个 HTML、18 张 PNG、1 份 shots.json |
+| 产出规模 | 2 个 HTML、20 张 PNG、1 份 shots.json |
 | PII 扫描 | 逐文件扫描，命中 **0** 处 |
 
 ## 虚构数据清单
@@ -55,7 +55,7 @@ HTML 由 `pkg/render.py` 从这两个文件确定性渲染，**没有一个字�
 
 ## 截图的可信度
 
-18 张 PNG 全部由真实 Chromium 操作产生：
+20 张 PNG 全部由真实 Chromium 操作产生：
 - 类型画板：先 `click` 对应标签，再读 `aria-hidden` 与详情标题，然后截图；
 - 状态画板：真填字段、真点提交（或真点「模拟提交失败」），再读 `data-last-state`
   与错误区可见性，然后截图。

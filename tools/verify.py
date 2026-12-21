@@ -210,16 +210,57 @@ def ac3():
           "虚构节假日当天被禁用（不是只按周末判断）",
           "%s 状态=%s" % (hol_iso or "(空)", "禁用" if (m and "disabled" in m.group(1)) else "可选/缺"))
     # 截图：必须有一张展示不可选日期的画板
-    # 截图：18 张必须逐个存在（全称逐个对象），且不可选原因文案在 HTML 里逐个出现
-    shot_ok = [s for s in shots["types"] + shots["states"]
+    # 截图：20 张必须逐个存在（全称逐个对象），且不可选原因文案在 HTML 里逐个出现
+    dls = shots.get("date_list") or []
+    shot_ok = [s for s in shots["types"] + shots["states"] + dls
                if os.path.exists(os.path.join(ROOT, _norm(s["file"])))]
     reasons = [html["desktop"].count("不可选：非工作日"),
                html["desktop"].count("不可选：节假日"),
                html["desktop"].count("不可选：超出 30 天")]
-    check(len(shot_ok) == 18 and all(x > 0 for x in reasons), "AC3",
-          "18 张截图逐个存在，且三类不可选原因文案在页面里逐个出现",
-          "截图存在=%d/18 原因文案逐个计数=非工作日%d 节假日%d 超窗%d"
+    check(len(shot_ok) == 20 and all(x > 0 for x in reasons), "AC3",
+          "20 张截图逐个存在，且三类不可选原因文案在页面里逐个出现",
+          "截图存在=%d/20 原因文案逐个计数=非工作日%d 节假日%d 超窗%d"
           % (len(shot_ok), reasons[0], reasons[1], reasons[2]))
+
+    # ---- 退回意见补的截图：日期下拉/选项面板「展开后」能看到被禁用日期及原因 ----
+    # 原生 select 的下拉层由操作系统绘制、无头浏览器截不到，所以页面上另给了
+    # [data-date-toggle] 触发的选项面板（与 select 同一份服务端数据）。
+    dl_items = re.findall(r'<li data-date="([^"]+)" data-sel="([01])" data-reason="([^"]*)"', html["desktop"])
+    dl_bad = 0
+    for iso, sel, why in dl_items:
+        dd = date.fromisoformat(iso)
+        i_ = (dd - base).days
+        should_ok = i_ <= span and dd.isoweekday() in rules["workdays"] and iso not in rules["holidays"]
+        want_why = "" if should_ok else ("超出 30 天" if i_ > span
+                                         else ("节假日" if iso in rules["holidays"] else "非工作日"))
+        if (sel == "1") != should_ok or why != want_why:
+            dl_bad += 1
+    check(len(dl_items) == 60 and dl_bad == 0, "AC3",
+          "展开面板里的 60 个日期逐个与规则一致（可选性与原因文案逐日核对）",
+          "面板条目=%d 不符=%d 可选=%d 禁用=%d"
+          % (len(dl_items), dl_bad,
+             sum(1 for x in dl_items if x[1] == "1"),
+             sum(1 for x in dl_items if x[1] == "0")))
+    for r in dls:
+        rats = r.get("reasons") or {}
+        check(r.get("visible") is True and r.get("aria_expanded") == "true",
+              "AC3",
+              "展开态截图（%s）：面板可见且按钮 aria-expanded=true" % r.get("mode"),
+              "可见=%s aria-expanded=%s 面板盒=%s 文件=%s 字节=%s"
+              % (r.get("visible"), r.get("aria_expanded"), r.get("box"),
+                 r.get("file"), r.get("bytes")))
+        check(r.get("n_items") == 60 and r.get("n_dis") == 39 and r.get("n_opt") == 21
+              and rats == {"非工作日": 8, "节假日": 1, "超出 30 天": 30},
+              "AC3",
+              "展开态截图（%s）：面板内 39 个禁用日期逐类计数一致（非工作日8/节假日1/超窗30）"
+              % r.get("mode"),
+              "条目=%s 可选=%s 禁用=%s 原因计数=%s"
+              % (r.get("n_items"), r.get("n_opt"), r.get("n_dis"), rats))
+        check(r.get("has_nonwork") and r.get("has_holiday") and r.get("has_over"),
+              "AC3",
+              "展开态截图（%s）：三类禁用原因文案都在可见面板的文本里" % r.get("mode"),
+              "非工作日=%s 节假日=%s 超出30天=%s"
+              % (r.get("has_nonwork"), r.get("has_holiday"), r.get("has_over")))
 
 
 def ac4():
@@ -438,12 +479,13 @@ def structural():
     check(miss == [], "范围", "工单点名的交付物逐项存在且达到最小体积",
           "逐项=%s 缺项=%d %s" % (" ".join(seen), len(miss), miss[:3]))
     # 截图逐张存在且非空壳
-    small = [(s["file"], s["bytes"]) for s in shots["types"] + shots["states"]
+    allshots = shots["types"] + shots["states"] + (shots.get("date_list") or [])
+    small = [(s["file"], s["bytes"]) for s in allshots
              if not os.path.exists(os.path.join(ROOT, _norm(s["file"])))
              or os.path.getsize(os.path.join(ROOT, _norm(s["file"]))) < 5000]
-    check(small == [], "范围", "18 张截图逐张存在且 > 5KB（防空壳）",
+    check(small == [], "范围", "20 张截图逐张存在且 > 5KB（防空壳）",
           "截图数=%d 过小/缺失=%d %s"
-          % (len(shots["types"]) + len(shots["states"]), len(small), small[:3]))
+          % (len(allshots), len(small), small[:3]))
     # 纯 LF
     bad = []
     total = 0
